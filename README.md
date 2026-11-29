@@ -187,11 +187,11 @@ see the [remote MCP host guide](docs/remote-mcp-v1.md).
 
 ## Licence
 
-- **Application and server** (everything in this repository except the packages listed below): [GNU AGPL-3.0](LICENSE).
-- **CLI, SDK and format packages**, which you install and import into your own projects: [MIT](#mit-packages). Each has its own `LICENSE` file.
+- **Application and server** (everything in this repository except the packages listed below): [GNU AGPL-3.0](LICENSE). Copyright (c) 2026 21n.
+- **CLI and the packages it is built from** (the code people install and run on their own machines): [MIT](#mit-packages). Each of these packages has its own `LICENSE` file.
 - **Commercial licence:** if the AGPL does not suit how you want to use or host OMR, a commercial licence is available on request. Write to hello@21n.co.
 
 ### MIT packages
 
-- `@oh-my-router/cli` and `@oh-my-router/mcp` (`packages/cli`, `packages/mcp`): the CLI and the MCP server bin
-- `@oh-my-router/client`, `@oh-my-router/client-access` and `@oh-my-router/tools`: the client SDK and tool-manifest types the CLI and MCP packages bundle
+- `@oh-my-router/cli` and `@oh-my-router/mcp` (`packages/cli`, `packages/mcp`): the CLI and the MCP server bin.
+- `@oh-my-router/client`, `@oh-my-router/client-access` and `@oh-my-router/tools`: workspace packages bundled into those two (not published on their own).
