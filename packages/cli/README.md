@@ -79,4 +79,4 @@ Without a saved workspace, a headless MCP launch requires `OMR_WORKSPACE_ID`.
 
 ## Licence
 
-MIT. See [LICENSE](./LICENSE). The OMR application and server are licensed separately under the AGPL-3.0; see the [repository README](https://github.com/21nCo/omr#licence).
+MIT. See [LICENSE](https://github.com/21nCo/omr/blob/HEAD/packages/cli/LICENSE). The OMR application and server are licensed separately under the AGPL-3.0; see the [repository README](https://github.com/21nCo/omr#licence).
