@@ -191,7 +191,7 @@ see the [remote MCP host guide](docs/remote-mcp-v1.md).
 - **The packages listed under [MIT packages](#mit-packages):** MIT, each with its own `LICENSE` file.
 - **Commercial licence:** if the AGPL does not suit how you want to use or host OMR, a commercial licence is available on request. Write to hello@21n.co.
 
-The CLI bundles a capability constant from `packages/client-access`, which stays AGPL-3.0 in this repository; 21n owns that code and distributes the bundled CLI under MIT. A CLI built from this repository by anyone else contains that AGPL-licensed code, so the MIT-only terms apply to 21n's official releases, not to downstream rebuilds of the bundle. The published bundles also include third-party libraries (for example `zod` and the MCP SDK), each under its own licence.
+The CLI bundles a capability constant from `packages/client-access`, which stays AGPL-3.0 in this repository; 21n owns that code and distributes the bundled CLI under MIT. The MIT grant covers 21n's own code in that bundle and applies to 21n's official releases; anyone else who rebuilds the CLI from this repository must follow the licences of the code it contains. The published bundles also include third-party libraries (for example `zod` and the MCP SDK), each under its own licence.
 
 ### MIT packages
 
