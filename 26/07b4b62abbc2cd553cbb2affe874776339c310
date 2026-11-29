@@ -1,0 +1,23 @@
+README.md
+  s_d5a293352a5ea5::t_f1584f8b18e6d6 194-195,198-199
+package-lock.json
+  s_d5a293352a5ea5::t_c5e2a27dc9670d 10,37,4996,5013,5023,5035,5048,5060,5075,5088,5140,5152-5153,5158
+packages/client-access/package.json
+  s_d5a293352a5ea5::t_6872d79a77f2bc 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2607b4b62abbc2cd553cbb2affe874776339c310",
+  "prompts": {},
+  "sessions": {
+    "s_d5a293352a5ea5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "632fed9c-4457-4537-b50c-3e90573b259e",
+        "model": "unknown"
+      },
+      "human_author": "thyaravind <samalaaravind02@gmail.com>"
+    }
+  }
+}
