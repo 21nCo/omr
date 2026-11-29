@@ -1,5 +1,6 @@
 {
   "name": "@oh-my-router/cli",
+  "license": "MIT",
   "version": "0.1.0",
   "type": "module",
   "files": ["dist/bin.js", "dist/bin.d.ts", "README.md"],

@@ -184,3 +184,16 @@ PostgreSQL so the management listing and client replacement do not depend on Wor
 listing consistency; OAuth token storage remains in the provider's KV namespace.
 For Claude, VS Code, Cursor, ChatGPT, manual bearer setup, and staging rollback,
 see the [remote MCP host guide](docs/remote-mcp-v1.md).
+
+## Licence
+
+- **Application and server** (everything in this repository except the packages listed below): [GNU AGPL-3.0](LICENSE). Copyright (c) 2026 21n, except third-party files, which keep their own licences and notices.
+- **The packages listed under [MIT packages](#mit-packages):** MIT, each with its own `LICENSE` file.
+- **Commercial licence:** if the AGPL does not suit how you want to use or host OMR, a commercial licence is available on request. Write to hello@21n.co.
+
+The CLI bundles a capability constant from `packages/client-access`, which stays AGPL-3.0 in this repository; 21n owns that code and distributes the bundled CLI under MIT. The MIT grant covers 21n's own code in that bundle and applies to 21n's official releases; anyone else who rebuilds the CLI from this repository must follow the licences of the code it contains. The published bundles also include third-party libraries (for example `zod` and the MCP SDK), each under its own licence.
+
+### MIT packages
+
+- `@oh-my-router/cli` and `@oh-my-router/mcp` (`packages/cli`, `packages/mcp`): the CLI and the MCP server bin, published to npm.
+- `@oh-my-router/client` (bundled into both) and `@oh-my-router/tools` (shared tool-manifest types): workspace packages, not published on their own.

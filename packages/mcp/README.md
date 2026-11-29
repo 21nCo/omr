@@ -91,3 +91,9 @@ OMR-15 owns two observed real host installations, macOS/Linux/Windows package
 and upgrade/uninstall smoke, staged authenticated stdio calls, and live grant
 revocation. This guide is a configuration example, not evidence that those
 external checks passed.
+
+## Licence
+
+MIT. See [LICENSE](https://github.com/21nCo/omr/blob/HEAD/packages/mcp/LICENSE). The OMR application and server are licensed separately under the AGPL-3.0; see the [repository README](https://github.com/21nCo/omr#licence).
+
+The first-party code in this package's archive is MIT, in official releases and in archives you build yourself. Bundled third-party libraries keep their own licences.
