@@ -1,5 +1,6 @@
 {
   "name": "@oh-my-router/mcp",
+  "license": "MIT",
   "version": "0.0.0",
   "type": "module",
   "files": ["dist/bin.js", "dist/index.js", "dist/index.d.ts", "dist/server.d.ts", "README.md"],

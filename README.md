@@ -184,3 +184,14 @@ PostgreSQL so the management listing and client replacement do not depend on Wor
 listing consistency; OAuth token storage remains in the provider's KV namespace.
 For Claude, VS Code, Cursor, ChatGPT, manual bearer setup, and staging rollback,
 see the [remote MCP host guide](docs/remote-mcp-v1.md).
+
+## Licence
+
+- **Application and server** (everything in this repository except the packages listed below): [GNU AGPL-3.0](LICENSE).
+- **CLI, SDK and format packages**, which you install and import into your own projects: [MIT](#mit-packages). Each has its own `LICENSE` file.
+- **Commercial licence:** if the AGPL does not suit how you want to use or host OMR, a commercial licence is available on request. Write to hello@21n.co.
+
+### MIT packages
+
+- `@oh-my-router/cli` and `@oh-my-router/mcp` (`packages/cli`, `packages/mcp`): the CLI and the MCP server bin
+- `@oh-my-router/client`, `@oh-my-router/client-access` and `@oh-my-router/tools`: the client SDK and tool-manifest types the CLI and MCP packages bundle

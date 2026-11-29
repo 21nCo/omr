@@ -76,3 +76,7 @@ Recovery of an abandoned credential lock uses a separate `credentials.lock.recla
 Profiles created by the prior CLI/MCP release are also readable: it kept the bearer grant in `credentials` and only `workspaceId` in `profiles/<name>.json`. The CLI tightens permissions on that metadata file when first read. An authorized `workspaces use` writes the unified profile and removes its old credential entry; logout removes both formats after confirmed revocation. Keep the old credential file private until every profile has been migrated or removed.
 The MCP command also accepts its prior headless setup: `OMR_BACKEND` and `OMR_API_KEY` with a workspace saved in the selected profile (or `default`). Set `OMR_WORKSPACE_ID` to override that selection explicitly. The backend still checks that the supplied grant permits the workspace.
 Without a saved workspace, a headless MCP launch requires `OMR_WORKSPACE_ID`.
+
+## Licence
+
+MIT. See [LICENSE](./LICENSE). The OMR application and server are licensed separately under the AGPL-3.0; see the [repository README](https://github.com/21nCo/omr#licence).

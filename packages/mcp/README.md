@@ -91,3 +91,7 @@ OMR-15 owns two observed real host installations, macOS/Linux/Windows package
 and upgrade/uninstall smoke, staged authenticated stdio calls, and live grant
 revocation. This guide is a configuration example, not evidence that those
 external checks passed.
+
+## Licence
+
+MIT. See [LICENSE](./LICENSE). The OMR application and server are licensed separately under the AGPL-3.0; see the [repository README](https://github.com/21nCo/omr#licence).
