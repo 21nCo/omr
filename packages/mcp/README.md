@@ -96,4 +96,4 @@ external checks passed.
 
 MIT. See [LICENSE](https://github.com/21nCo/omr/blob/HEAD/packages/mcp/LICENSE). The OMR application and server are licensed separately under the AGPL-3.0; see the [repository README](https://github.com/21nCo/omr#licence).
 
-This applies to the official release of the package. An archive you build yourself from the repository contains workspace code that the repository README lists as AGPL-3.0, and is covered by the licences of the code it contains.
+The first-party code in this package's archive is MIT, in official releases and in archives you build yourself. Bundled third-party libraries keep their own licences.

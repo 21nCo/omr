@@ -14,7 +14,7 @@ To agree, each contributor outside 21n whose work the pull request contains (whe
 
 > I have read the CLA Document and I hereby sign the CLA
 
-This works the same whether or not the CLA bot is enabled for the repository. When it is, the bot checks for the comment and records your signature against your GitHub account, and it covers all your later contributions to OMR. Until then, a maintainer records the comment and the date. Whichever applies, a maintainer checks before merging that every outside contributor whose work is included has signed, including co-authors and suggesters the bot cannot identify.
+This works the same whether or not the CLA bot is enabled for the repository. When it is, the bot checks for the comment and records your signature against your GitHub account, and it covers all your later contributions to OMR. Until then, a maintainer records the comment and the date. Whichever applies, a maintainer checks before merging that every outside contributor whose work is included has signed, including co-authors and suggesters the bot cannot identify. Signatures the bot does not record, those of co-authors and suggesters for example, are recorded by the maintainer with a link to the signing comment and the date, whether or not the bot is enabled.
 
 Contributing for an employer: a corporate CLA is available on request from the address in the README. Until you have it, the individual CLA together with written permission from your employer is accepted.
 
