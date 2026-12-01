@@ -1,0 +1,19 @@
+cubic.yaml
+  s_900384070f1502::t_98352cc3d15906 69-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3025c0f94bbba94ce649e096e4c1a877a201dd19",
+  "prompts": {},
+  "sessions": {
+    "s_900384070f1502": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "701b0dc0-3050-4830-be91-d3bc096d2db3",
+        "model": "unknown"
+      },
+      "human_author": "thyaravind <samalaaravind02@gmail.com>"
+    }
+  }
+}
