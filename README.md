@@ -197,3 +197,4 @@ The CLI bundles a capability constant from `packages/client-access`, which stays
 
 - `@oh-my-router/cli` and `@oh-my-router/mcp` (`packages/cli`, `packages/mcp`): the CLI and the MCP server bin, published to npm.
 - `@oh-my-router/client` (bundled into both) and `@oh-my-router/tools` (shared tool-manifest types): workspace packages, not published on their own.
+
