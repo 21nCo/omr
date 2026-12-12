@@ -1,11 +1,12 @@
 import {
   defineMcpFnServer,
+  McpFnError,
   McpFnRegistry,
   structuredResult,
   type McpFnObjectSchema,
   type McpFnToolDefinition,
 } from "@mcpfn/core";
-import { OMRClient } from "@oh-my-router/client";
+import { OMRClient, OMRHttpError, OMRProtocolError, OMRTransportError } from "@oh-my-router/client";
 import type { JsonValue, ToolManifest } from "@oh-my-router/tools";
 
 const CONNECTIONS_TOOL = "omr.connections.list";
@@ -17,6 +18,25 @@ const REFRESH_CATALOG_TOOL = "omr.catalog.refresh";
 const PROVIDERS_TOOL = "omr.catalog.providers";
 const IDEMPOTENCY_FIELD = "_omrIdempotencyKey";
 type VisibilityContext = { manifests?: Promise<Map<string, string>> };
+
+function withOMRClientErrors(tool: McpFnToolDefinition<VisibilityContext>): McpFnToolDefinition<VisibilityContext> {
+  return {
+    ...tool,
+    async handler(args, context, extra) {
+      try {
+        return await tool.handler(args, context, extra);
+      } catch (error) {
+        if (error instanceof OMRHttpError) {
+          throw new McpFnError(error.code, error.message, error.details);
+        }
+        if (error instanceof OMRProtocolError || error instanceof OMRTransportError) {
+          throw new McpFnError(error.code, error.message);
+        }
+        throw error;
+      }
+    },
+  };
+}
 
 /** Preserve object unions while giving MCP hosts a discoverable root object. */
 function objectSchema(value: unknown): McpFnObjectSchema {
@@ -198,7 +218,7 @@ export async function createOMRMcpServer(input: {
         for (const manifest of fresh) {
           if (reservedNames.has(manifest.id)) throw new Error(`OMR catalog tool ${manifest.id} conflicts with an MCP control tool`);
           if (registeredHashes.has(manifest.id)) continue;
-          registry.register(definition(manifest));
+          server.registry.register(withOMRClientErrors(definition(manifest)));
           registeredHashes.set(manifest.id, manifest.hash);
           added += 1;
         }
@@ -334,7 +354,7 @@ export async function createOMRMcpServer(input: {
     },
   );
 
-  registry.registerAll(tools);
+  registry.registerAll(tools.map(withOMRClientErrors));
   const server = defineMcpFnServer({
     info: {
       name: "oh-my-router",
