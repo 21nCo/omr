@@ -1,4 +1,4 @@
-import type { RequestEvent } from "@superfunctions/http-sveltekit";
+import type { RequestEvent } from "@sveltejs/kit";
 import { connectPostgresIdentityRuntime } from "@oh-my-router/identity/postgres";
 
 import { databaseConnectionString } from "./cloudflare-runtime.js";

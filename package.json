@@ -15,12 +15,7 @@
     "test": "npm run test:prepare && node --test tests/acceptance/*.check.mjs && vitest run --exclude tests/acceptance/direct-playground-ui.test.ts --exclude tests/acceptance/client-component-import.test.ts && vitest run --config vitest.client.config.ts",
     "test:prepare": "turbo run build --filter='./packages/*' && npm run sync --workspace=@oh-my-router/web",
     "test:phase-00": "vitest run tests/acceptance/phase-00.test.ts",
-    "test:keyboard": "node tests/acceptance/direct-playground-keyboard.mjs",
-    "sf:status": "node scripts/superfunctions.mjs status",
-    "sf:install": "node scripts/superfunctions.mjs install",
-    "sf:build": "node scripts/superfunctions.mjs build",
-    "sf:link": "node scripts/superfunctions.mjs link",
-    "sf:smoke": "node scripts/superfunctions.mjs smoke"
+    "test:keyboard": "node tests/acceptance/direct-playground-keyboard.mjs"
   },
   "engines": {
     "node": ">=22.0.0"
@@ -32,17 +27,19 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260922.1",
+    "@plugfn/providers": "0.0.5",
     "@sveltejs/adapter-cloudflare": "^7.2.9",
     "@sveltejs/kit": "^2.70.3",
     "@sveltejs/vite-plugin-svelte": "^6.2.4",
     "@types/node": "^22.18.6",
     "happy-dom": "^20.14.5",
+    "plugfn": "0.3.2",
     "svelte": "^5.57.1",
     "svelte-check": "^4.3.4",
     "turbo": "^2.5.8",
     "typescript": "^5.9.2",
     "vite": "^7.3.1",
-    "vitest": "^5.0.1",
+    "vitest": "^4.1.12",
     "wrangler": "^4.136.2"
   }
 }

@@ -18,5 +18,9 @@
   "dependencies": {
     "zod": "3.25.76",
     "zod-to-json-schema": "3.24.6"
+  },
+  "devDependencies": {
+    "@plugfn/providers": "0.0.5",
+    "plugfn": "0.3.2"
   }
 }

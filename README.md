@@ -8,21 +8,16 @@ Requirements:
 
 - Node.js 22+
 - npm 10+
-- the dedicated Super Functions worktree at `../../../worktrees/superfunctions/omr-upstream`, or `OMR_SUPERFUNCTIONS_WORKTREE` set to another path
 
-Bootstrap OMR and its local Super Functions dependencies:
+Install and verify a checkout:
 
 ```sh
-npm install
-npm run sf:status
-npm run sf:install
-npm run sf:build
-npm run sf:link
-npm run sf:smoke
-npm run test:phase-00
+npm ci --ignore-scripts
+npm run typecheck
+npm test
 ```
 
-The Super Functions worktree uses branch `omr/upstream`, originally based on `origin/dev`. The lock pins the minimum required commit on that pushed branch so a fresh OMR checkout can use the same local packages. Reusable dependency fixes discovered during OMR development should be made there. OMR-specific behavior stays here.
+OMR installs its Super Functions dependencies from npm using [the committed dependency lockfile](docs/decisions/dependencies.md).
 
 ## Runtime foundation
 

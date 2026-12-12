@@ -1,4 +1,4 @@
-import type { RequestEvent } from "@superfunctions/http-sveltekit";
+import type { RequestEvent } from "@sveltejs/kit";
 import { ClientAccessDeniedError, type ClientCapability } from "@oh-my-router/client-access";
 import {
   connectPostgresClientAccess,

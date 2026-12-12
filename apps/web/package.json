@@ -13,7 +13,10 @@
     "@oh-my-router/identity": "0.0.0",
     "@oh-my-router/mcp": "0.0.0",
     "@oh-my-router/plugfn-runtime": "0.0.0",
-    "@oh-my-router/tools": "0.0.0"
+    "@oh-my-router/tools": "0.0.0",
+    "@superfunctions/http": "0.3.1",
+    "@superfunctions/http-sveltekit": "0.2.3",
+    "plugfn": "0.3.2"
   },
   "scripts": {
     "dev": "vite dev",

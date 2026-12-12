@@ -21,7 +21,10 @@
   },
   "dependencies": {
     "@oh-my-router/tools": "0.0.0",
+    "@plugfn/providers": "0.0.5",
+    "@superfunctions/db": "0.3.4",
     "pg": "^8.23.0",
+    "plugfn": "0.3.2",
     "zod": "3.25.76"
   },
   "devDependencies": {
