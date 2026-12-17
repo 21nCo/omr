@@ -618,7 +618,10 @@ describe("OMR MCP server", () => {
     current = [{ ...manifest("demo.read", "read"), hash: "changed-schema" }];
     expect((await client.listTools()).tools.some(({ name }) => name === "demo.read")).toBe(false);
     const refresh = await client.callTool({ name: "omr.catalog.refresh", arguments: {} });
-    expect(refresh.isError).toBe(true);
+    expect(refresh).toMatchObject({
+      isError: true,
+      structuredContent: { error: { message: "OMR catalog schema changed; restart this MCP session" } },
+    });
   });
 
   it("notifies a caching client when an already registered tool disappears and reappears", async () => {
