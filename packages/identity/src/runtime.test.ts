@@ -1,3 +1,4 @@
+import { scryptSync } from "node:crypto";
 import { memoryAdapter } from "@superfunctions/db/adapters/memory";
 import { describe, expect, it } from "vitest";
 
@@ -39,8 +40,9 @@ async function signUp(
 function createTestRuntime(now: () => number = () => 1_700_000_000_000) {
   const store = new MemoryWorkspaceStore();
   const workspaces = new WorkspaceAuthority(store, now);
+  const database = memoryAdapter();
   const runtime = createOMRIdentityRuntime({
-    database: memoryAdapter(),
+    database,
     workspaces,
     environment: {
       resolve: () => ({
@@ -49,7 +51,7 @@ function createTestRuntime(now: () => number = () => 1_700_000_000_000) {
       }),
     },
   });
-  return { runtime, store, workspaces };
+  return { runtime, store, workspaces, database };
 }
 
 describe("OMR identity and workspace authority", () => {
@@ -92,6 +94,38 @@ describe("OMR identity and workspace authority", () => {
     await expect(runtime.requireSession(request)).rejects.toMatchObject({
       code: "AUTHFN_UNAUTHENTICATED",
     });
+  });
+
+  it("signs in an existing user with a legacy long password without replacing the hash", async () => {
+    const { runtime, database } = createTestRuntime();
+    const email = "legacy@example.com";
+    const { response: signUpResponse, body } = await signUp(runtime, email);
+    expect(signUpResponse.status).toBe(200);
+    const userId = body.data.session.actorId;
+    const password = "é".repeat(513);
+    const salt = Buffer.from("test-password!!!").toString("base64url");
+    const digest = scryptSync(password, salt, 64).toString("base64url");
+    const passwordHash = `scrypt$16384$8$1$${salt}$${digest}`;
+    const credential = {
+      namespace: "authfn",
+      model: "password_credentials",
+      where: [{ field: "userId", operator: "eq" as const, value: userId }],
+    };
+    await database.update({ ...credential, data: { passwordHash } });
+
+    const response = await runtime.auth.router.handle(
+      new Request("https://omr.invalid/auth/sign-in/password", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      data: { session: { actorId: userId } },
+    });
+    await expect(database.findOne(credential)).resolves.toMatchObject({ passwordHash });
   });
 
   it("creates an owner-scoped team without granting another user access", async () => {
