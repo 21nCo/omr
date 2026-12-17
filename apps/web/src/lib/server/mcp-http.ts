@@ -8,7 +8,7 @@ import { createOMRMcpServer } from "@oh-my-router/mcp";
 
 import { createRemoteMcpRouteServices, databaseConnectionString } from "./cloudflare-runtime.js";
 import { createOMRRouter } from "./router.js";
-import { mcpBrowserOriginDenied } from "./mcp-browser-origin.js";
+import { allowedMcpBrowserOrigin } from "./mcp-browser-origin.js";
 
 const MAX_MCP_BODY_BYTES = 64 * 1024;
 
@@ -76,7 +76,8 @@ async function boundedRequest(request: Request): Promise<Request | null> {
 export async function handleRemoteMcp(event: RequestEvent): Promise<Response> {
   const request = event.request;
   const origin = new URL(request.url).origin;
-  if (mcpBrowserOriginDenied(event)) {
+  const browserOrigin = allowedMcpBrowserOrigin(event);
+  if (request.headers.has("origin") && !browserOrigin) {
     return Response.json({ error: "MCP_ORIGIN_DENIED" }, {
       status: 403,
       headers: { "cache-control": "no-store" },
@@ -137,7 +138,9 @@ export async function handleRemoteMcp(event: RequestEvent): Promise<Response> {
     });
     // Request-related notifications require an SSE response. JSON response
     // mode silently discards them in the MCP Web Standard transport.
-    const handler = await server.createWebStandardHandler();
+    const handler = await server.createWebStandardHandler({
+      allowedOrigins: browserOrigin ? [browserOrigin] : [],
+    });
     return noStore(await handler(bounded));
   } catch (error) {
     if (error instanceof InvalidClientCredentialError) return unauthorized();
