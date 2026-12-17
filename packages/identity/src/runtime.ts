@@ -65,7 +65,11 @@ export function createOMRIdentityRuntime(
       csrfMaxAgeSeconds: 60 * 60 * 24 * 30,
     },
     plugins: authFnPlugins(
-      authFnPasswordPlugin({ allowLegacyLongPasswords: true }),
+      authFnPasswordPlugin({
+        allowLegacyLongPasswords: true,
+        // Keep password hashes readable by the Worker this deployment can roll back to.
+        passwordHashCost: "legacy",
+      }),
       workspaceProvisioningPlugin(options.workspaces),
     ),
   });

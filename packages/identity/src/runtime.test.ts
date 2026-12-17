@@ -96,13 +96,15 @@ describe("OMR identity and workspace authority", () => {
     });
   });
 
-  it("signs in an existing user with a legacy long password without replacing the hash", async () => {
+  it.each([
+    ["a password within the current limit", "test-password-for-rollback"],
+    ["a legacy long password", "é".repeat(513)],
+  ])("keeps password hashes readable by the previous Worker for %s", async (_label, password) => {
     const { runtime, database } = createTestRuntime();
     const email = "legacy@example.com";
     const { response: signUpResponse, body } = await signUp(runtime, email);
     expect(signUpResponse.status).toBe(200);
     const userId = body.data.session.actorId;
-    const password = "é".repeat(513);
     const salt = Buffer.from("test-password!!!").toString("base64url");
     const digest = scryptSync(password, salt, 64).toString("base64url");
     const passwordHash = `scrypt$16384$8$1$${salt}$${digest}`;
@@ -111,6 +113,8 @@ describe("OMR identity and workspace authority", () => {
       model: "password_credentials",
       where: [{ field: "userId", operator: "eq" as const, value: userId }],
     };
+    expect((await database.findOne<{ passwordHash: string }>(credential))?.passwordHash)
+      .toMatch(/^scrypt\$16384\$8\$1\$[^$]+\$[^$]+$/);
     await database.update({ ...credential, data: { passwordHash } });
 
     const response = await runtime.auth.router.handle(
