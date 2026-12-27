@@ -1,3 +1,5 @@
+<img src="https://cdn.21n.org/omr/social/v1/github/banner.png" alt="OMR: One connection. Every agent." width="100%">
+
 # OMR
 
 OMR is a portable tool integration layer for people and teams. Connect provider accounts in its web control plane, then use the same authorized tools through its CLI or MCP from external agents. The gated direct web playground tests connected tools without an OpenRouter key; OMR is not a general-purpose agent host.
